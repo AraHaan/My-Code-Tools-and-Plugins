@@ -1,0 +1,9 @@
+==== 1. Type: "shell:sendto" into the path of the explorer window
+==== 2. Make a shortcut to the Bat files in this folder
+==== 3. Right-click any folder (even with subfolders!), then click "Send To", and choose the Bat file you want to use
+** Of course, you can also just drag the Files/Folders needed directly onto the Batch files, but the way I described makes the process much easier
+
+
+==== For the "# WEBM_to_MP4" conversion, you're first prompted for the quality of the conversion, between 0 and 51 . Default (if you simply press Enter instead of entering a number first) is 23, and a lower value means better quality on the conversion. 23 is the same CRF setting the converter used when no quality was chosen.
+
+==== For the "# MP4_to_WEBM" conversion, you're first prompted for the quality of the conversion, between 0 and 63 . Default (if you simply press Enter instead of entering a number first) is 32, and a lower value means better quality on the conversion. 32 is the same CRF setting the converter used when no quality was chosen.
