@@ -222,12 +222,14 @@ function JakeMSG_choosePath(folder, filename, primaryExt, fallbackExt) {
     var path1 = folder + encodedName + primaryExt;
     if (JakeMSG_isMV) {
         path1 = path1.split('%2F').join('/');
+        path1 = path1.split('%20').join(' ');
     }
     var chosen = path1;
     if (!JakeMSG_onlyMainNoFallback) {
         var path2 = folder + encodedName + fallbackExt;
         if (JakeMSG_isMV) {
             path2 = path2.split('%2F').join('/');
+            path2 = path2.split('%20').join(' ');
         }
         if (!JakeMSG_urlExists(path1) && JakeMSG_urlExists(path2)) {
             chosen = path2;
@@ -253,12 +255,14 @@ function JakeMSG_chooseAudioPath(folder, filename, primaryExt, fallbackExt) {
     var path1 = AudioManager._path + normalizedFolder + encodedName + primaryExt;
     if (JakeMSG_isMV) {
         path1 = path1.split('%2F').join('/');
+        path1 = path1.split('%20').join(' ');
     }
     var chosen = path1;
     if (!JakeMSG_onlyMainNoFallback) {
         var path2 = AudioManager._path + normalizedFolder + encodedName + fallbackExt;
         if (JakeMSG_isMV) {
             path2 = path2.split('%2F').join('/');
+            path2 = path2.split('%20').join(' ');
         }
         if (!JakeMSG_urlExists(path1) && JakeMSG_urlExists(path2)) {
             chosen = path2;
@@ -342,6 +346,19 @@ ImageManager.loadBitmap = function(folder, filename, hue, smooth) {
 };
 
 
+// Compatibility patch for plugins that hardcode image loading
+// to PNG files (such as YEP_GridFreeDoodads) and does not respected
+// settings on this plugin.
+//
+// Re-route doodad loading through ImageManager.loadBitmap() so
+// the normal image selection logic is respected.
+if (typeof ImageManager.loadDoodadBitmap === "function")
+{
+    // ======== Method Re-initialization
+    ImageManager.loadDoodadBitmap = function(folder, filename, hue, smooth) {
+        return this.loadBitmap(folder, filename, hue, smooth);
+    };
+}
 
 
 //=============================================================================
